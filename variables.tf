@@ -5,12 +5,12 @@ variable "server" {
 
 variable "istio_version" {
   type        = string
-  default     = "1.31.5"
+  default     = "1.31.6"
   description = "Istio release, without a v. Change it with checksums and k3s_minors."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.istio_version))
-    error_message = "istio_version is a release number such as \"1.31.5\"."
+    error_message = "istio_version is a release number such as \"1.31.6\"."
   }
 }
 
@@ -18,8 +18,8 @@ variable "checksums" {
   type        = map(string)
   description = "SHA-256 of the istioctl tarball for each architecture, from the .sha256 file beside it on the Istio release."
   default = {
-    amd64 = "91372b6632833dab067c472647e959398e7e135a0af313824a59a5d093d234b2"
-    arm64 = "b60286d86e6f5ced4000d6a1cfeb14d9be7fb33be7b4e7e5cc3402b960f58050"
+    amd64 = "839e7d6eb069825c1c434f3c0e84f39e4173d61ab4830d18fa130f641be4e4b0"
+    arm64 = "0c8e4ca6d93f9ebeab2aff21abffd32e0195b3b0c39fee34f89b9c329a8fffb6"
   }
 }
 
